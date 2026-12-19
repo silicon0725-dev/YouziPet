@@ -9,7 +9,21 @@
 把安卓应用「柚松屋」（青图工作室）的桌宠 + 捏脸换装体验移植到 Windows 桌面。
 角色美术与部件数据全部来自原作 APK 解包（作者授权），445 个部件 / 477 层贴图完整复用。
 
-## 功能
+## 选择桌面版本
+
+- **Windows**：本仓库的 Godot 4.7 C# 版，见下方[运行说明](#运行)。
+- **Linux（X11 / XWayland）**：使用 [NES 桌宠客户端](https://github.com/silicon0725-dev/NES-/tree/main/youzipet-linux)，不需要安装 Godot。两个版本的功能与依赖不同，详见[移植进度](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/PORTING-STATUS.md)。
+
+Linux 用户请先按 [NES 使用说明](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/README.md) 准备运行库，然后在 **NES 仓库根目录**执行：
+
+```bash
+cargo build --release --locked --manifest-path youzipet-linux/Cargo.toml
+NES_RENDER_WGPU_LIB=/absolute/path/libwgpu_native.so python3 youzipet-linux/launch.py /absolute/path/YouziPet
+```
+
+将最后一个参数替换为本仓库的本地根目录（包含 `data/character_catalog.json` 和 `assets/parts/`）。启动器直接读取本地素材，无需把素材复制到 NES 仓库。
+
+## 功能（Windows 版）
 
 - **透明置顶桌宠窗口**：角色空白处点击穿透到桌面（按剪影多边形动态计算）
 - **捏脸换装**：29 个分类（前发/后发/马尾/眼睛/瞳孔/嘴巴/上衣/裙子/兽耳/尾巴/翅膀…）
