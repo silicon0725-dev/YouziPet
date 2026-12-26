@@ -107,6 +107,19 @@ public partial class PetActor : Node2D
     public float FitScale { get; private set; } = 0.3f;
     public Rect2 CanvasBounds { get; private set; }
 
+    /// <summary>Copy the visible stage into Android’s logical canvas coordinates.</summary>
+    public Node2D CreateWardrobePngSnapshot()
+    {
+        var snapshot = (Node2D)_stage.Duplicate();
+        snapshot.Position = new Vector2(762f, 1684f) + _stage.Position / FitScale;
+        snapshot.Scale = _stage.Scale / FitScale;
+        snapshot.ZIndex = _stage.ZIndex;
+        snapshot.Visible = _stage.Visible;
+        snapshot.Modulate = _stage.Modulate;
+        snapshot.SelfModulate = _stage.SelfModulate;
+        return snapshot;
+    }
+
     /// <summary>
     /// When face capture is active, FaceRig writes the live pose here every
     /// frame and it replaces the dance pose (original live mode behavior).

@@ -24,6 +24,9 @@ public partial class WardrobeWindow : Window
     private PetActor _preview;
     private SubViewportContainer _vpContainer;
     private Label _status;
+    private FileDialog _importDialog;
+    private FileDialog _exportDialog;
+    private FileDialog _pngExportDialog;
     private Label _categoryTitle;
     private VBoxContainer _partsBox;
     private ScrollContainer _partsScroll;
@@ -729,6 +732,7 @@ public partial class WardrobeWindow : Window
 
     private Control BuildFooter()
     {
+        EnsureTransferDialogs();
         var footer = new HBoxContainer();
         footer.AddThemeConstantOverride("separation", 10);
         var bg = new PanelContainer();
@@ -747,6 +751,16 @@ public partial class WardrobeWindow : Window
         };
         _status.AddThemeColorOverride("font_color", DimColor);
         footer.AddChild(_status);
+
+        var import = new Button { Text = "导入搭配", CustomMinimumSize = new Vector2(86, 32) };
+        import.Pressed += () => _importDialog.PopupCentered(new Vector2I(760, 520));
+        footer.AddChild(import);
+        var export = new Button { Text = "导出搭配", CustomMinimumSize = new Vector2(86, 32) };
+        export.Pressed += () => _exportDialog.PopupCentered(new Vector2I(760, 520));
+        footer.AddChild(export);
+        var exportPng = new Button { Text = "导出透明 PNG", CustomMinimumSize = new Vector2(112, 32) };
+        exportPng.Pressed += () => _pngExportDialog.PopupCentered(new Vector2I(760, 520));
+        footer.AddChild(exportPng);
 
         // custom resize grip (a borderless window has no native edges)
         var grip = new Label
@@ -783,6 +797,114 @@ public partial class WardrobeWindow : Window
 
         CloseRequested += DoClose;
         return bg;
+    }
+
+    private void EnsureTransferDialogs()
+    {
+        if (_importDialog != null)
+            return;
+        _importDialog = new FileDialog
+        {
+            FileMode = FileDialog.FileModeEnum.OpenFile,
+            Access = FileDialog.AccessEnum.Filesystem,
+            Title = "导入 YouZiPet 搭配",
+        };
+        _importDialog.AddFilter("*.json", "YouZiPet JSON");
+        _importDialog.FileSelected += ImportAppearance;
+        AddChild(_importDialog);
+
+        _exportDialog = new FileDialog
+        {
+            FileMode = FileDialog.FileModeEnum.SaveFile,
+            Access = FileDialog.AccessEnum.Filesystem,
+            Title = "导出 YouZiPet 搭配",
+            CurrentFile = "youzipet-outfit.json",
+        };
+        _exportDialog.AddFilter("*.json", "YouZiPet JSON");
+        _exportDialog.FileSelected += ExportAppearance;
+        AddChild(_exportDialog);
+
+        _pngExportDialog = new FileDialog
+        {
+            FileMode = FileDialog.FileModeEnum.SaveFile,
+            Access = FileDialog.AccessEnum.Filesystem,
+            Title = "导出透明角色 PNG",
+            CurrentFile = "棉糖搭配.png",
+        };
+        _pngExportDialog.AddFilter("*.png", "PNG 图片");
+        _pngExportDialog.FileSelected += path => _ = ExportTransparentPng(path);
+        AddChild(_pngExportDialog);
+    }
+
+    private void ImportAppearance(string path)
+    {
+        using var file = FileAccess.Open(path, FileAccess.ModeFlags.Read);
+        if (file == null)
+        {
+            _status.Text = "无法打开搭配文件";
+            return;
+        }
+        try
+        {
+            _appearance.ImportJson(file.GetAsText());
+            _appearance.Save();
+            ApplyAndSay("搭配已导入并保存");
+        }
+        catch (System.Exception error)
+        {
+            _status.Text = $"无法导入搭配：{error.Message}";
+        }
+    }
+
+    private void ExportAppearance(string path)
+    {
+        using var file = FileAccess.Open(path, FileAccess.ModeFlags.Write);
+        if (file == null)
+        {
+            _status.Text = "无法创建搭配文件";
+            return;
+        }
+        file.StoreString(_appearance.ExportJson());
+        _status.Text = "搭配 JSON 已导出";
+    }
+
+    private async System.Threading.Tasks.Task ExportTransparentPng(string path)
+    {
+        if (!path.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
+            path = System.IO.Path.ChangeExtension(path, ".png");
+        SubViewport viewport = null;
+        try
+        {
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            viewport = new SubViewport
+            {
+                Size = new Vector2I(2143, 2877),
+                OwnWorld3D = false,
+                TransparentBg = true,
+                RenderTargetUpdateMode = SubViewport.UpdateMode.Once,
+            };
+            AddChild(viewport);
+            var canvas = new Node2D
+            {
+                Scale = new Vector2(2143f / 1525f, 2877f / 2048f),
+            };
+            viewport.AddChild(canvas);
+            canvas.AddChild(_preview.CreateWardrobePngSnapshot());
+            await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+            var image = viewport.GetTexture().GetImage();
+            var error = image.SavePng(path);
+            if (error != Error.Ok)
+                throw new System.IO.IOException($"PNG 保存失败：{error}");
+            _status.Text = "透明 PNG 已导出（2143×2877）";
+        }
+        catch (System.Exception error)
+        {
+            _status.Text = $"无法导出透明 PNG：{error.Message}";
+        }
+        finally
+        {
+            viewport?.QueueFree();
+        }
     }
 
     private void DoClose()
@@ -868,7 +990,7 @@ public partial class WardrobeWindow : Window
             string captured = itemId;
             b.Pressed += () =>
             {
-                _appearance.Selected[_category] = captured;
+                _appearance.SelectPart(_category, captured);
                 ApplyAndSay(null);
                 RefreshCategoryToggleStates();
             };
@@ -909,12 +1031,23 @@ public partial class WardrobeWindow : Window
             string cat = _category;
             cb.Pressed += () =>
             {
-                _appearance.Colors[cat] = p.IsOriginal ? "" : p.Color.ToHtml(false);
+                _appearance.SetColor(cat, p.IsOriginal ? "" : p.Color.ToHtml(false));
                 ApplyAndSay(null);
             };
             colorRow.AddChild(cb);
         }
         _partsBox.AddChild(colorRow);
+        var linkSleeves = new CheckButton
+        {
+            Text = "衣袖跟随上衣配色",
+            ButtonPressed = _appearance.LinkSleeves,
+        };
+        linkSleeves.Toggled += enabled =>
+        {
+            _appearance.SetLinkSleeves(enabled, syncWhenMissing: true);
+            ApplyAndSay(null);
+        };
+        _partsBox.AddChild(linkSleeves);
     }
 
     private void RefreshCategoryToggleStates()
