@@ -11,10 +11,14 @@
 
 ## 选择桌面版本
 
+**[下载 Linux x86-64 预编译版 0.1.1](https://github.com/silicon0725-dev/NES-/releases/tag/youzipet-linux-v0.1.1)** · [安装与升级](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/README.md)
+
+Linux 版新增衣橱创作工具：八步音序与 WAV 编辑、Meme PNG/GIF 导出、模板式自定义 PNG 部件。发行包不包含角色美术；解压后执行 `./install.sh /absolute/path/YouziPet`，参数指向已有的本仓库素材目录。无需编译 NES。
+
 - **Windows**：本仓库的 Godot 4.7 C# 版，见下方[运行说明](#运行)。
 - **Linux（X11 / XWayland）**：使用 [NES 桌宠客户端源码](https://github.com/silicon0725-dev/NES-/tree/main/youzipet-linux)，不需要安装 Godot。Linux 客户端的最新源码随 NES 主仓库维护；内置简体中文、日本語、English，含 22 种舞步与 GTK 换装器。两个版本的功能与依赖不同，详见[Linux 功能指南](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/FEATURES.md)和[Android 移植进度](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/PORTING-STATUS.md)。
 
-Linux 用户请先按 [NES 使用说明](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/README.md) 准备运行库，然后在 **NES 仓库根目录**执行：
+选择从源码构建的 Linux 用户请先按 [NES 使用说明](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/README.md) 准备运行库，然后在 **NES 仓库根目录**执行：
 
 ```bash
 cargo build --release --locked --manifest-path youzipet-linux/Cargo.toml
