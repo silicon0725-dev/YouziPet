@@ -1,5 +1,9 @@
 # YuzuPet 柚松屋桌宠（Godot 4.7 C# 移植版）
 
+![YouZiPet Beta 宣传图](docs/images/youzipet-banner.jpg)
+
+宣传图由项目维护者提供。可用平台和安装方式见下方说明，当前仓库提供 Windows 版，Linux 客户端由 NES 仓库维护，尚无 macOS 发行包。
+
 > ## 原创声明
 > 本桌宠的角色形象、美术素材、部件数据与玩法设计均来自 B 站 **hsbsjsjyshshs** 的原创作品「柚松屋」
 > （[B 站个人空间 https://b23.tv/XFLXMQu](https://b23.tv/XFLXMQu)）。
@@ -10,6 +14,8 @@
 角色美术与部件数据全部来自原作 APK 解包（作者授权），445 个部件 / 477 层贴图完整复用。
 
 ## 选择桌面版本
+
+**Linux 最新源码**已统一衣橱与三个创作工具的下拉菜单，修复黑条、长列表过高、少选项空白与文字挤压，支持明暗主题。菜单更新尚未包含在下方的 0.1.1 R2 下载包中，源码安装和功能详情见 [Linux 使用说明](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/README.md)。
 
 **[下载 Linux x86-64 预编译版 0.1.1](https://github.com/silicon0725-dev/NES-/releases/tag/youzipet-linux-v0.1.1-r2)** · [安装与升级](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/README.md)
 
