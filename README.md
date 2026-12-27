@@ -11,7 +11,7 @@
 
 ## 选择桌面版本
 
-**[下载 Linux x86-64 预编译版 0.1.1](https://github.com/silicon0725-dev/NES-/releases/tag/youzipet-linux-v0.1.1)** · [安装与升级](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/README.md)
+**[下载 Linux x86-64 预编译版 0.1.1](https://github.com/silicon0725-dev/NES-/releases/tag/youzipet-linux-v0.1.1-r2)** · [安装与升级](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/README.md)
 
 Linux 版新增衣橱创作工具：八步音序与 WAV 编辑、Meme PNG/GIF 导出、模板式自定义 PNG 部件。发行包不包含角色美术；解压后执行 `./install.sh /absolute/path/YouziPet`，参数指向已有的本仓库素材目录。无需编译 NES。
 
