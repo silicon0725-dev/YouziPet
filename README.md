@@ -12,7 +12,7 @@
 ## 选择桌面版本
 
 - **Windows**：本仓库的 Godot 4.7 C# 版，见下方[运行说明](#运行)。
-- **Linux（X11 / XWayland）**：使用 [NES 桌宠客户端](https://github.com/silicon0725-dev/NES-/tree/main/youzipet-linux)，不需要安装 Godot。两个版本的功能与依赖不同，详见[移植进度](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/PORTING-STATUS.md)。
+- **Linux（X11 / XWayland）**：使用 [NES 桌宠客户端源码](https://github.com/silicon0725-dev/NES-/tree/main/youzipet-linux)，不需要安装 Godot。Linux 客户端的最新源码随 NES 主仓库维护；内置简体中文、日本語、English，含 22 种舞步与 GTK 换装器。两个版本的功能与依赖不同，详见[Linux 功能指南](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/FEATURES.md)和[Android 移植进度](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/PORTING-STATUS.md)。
 
 Linux 用户请先按 [NES 使用说明](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/README.md) 准备运行库，然后在 **NES 仓库根目录**执行：
 
