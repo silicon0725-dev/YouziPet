@@ -1,8 +1,10 @@
 # YuzuPet 柚松屋桌宠（Godot 4.7 C# 移植版）
 
+> **维护状态：本仓库中的 Godot 4.7 C# Windows 移植版已停止维护。** 以下 Windows 功能、运行、构建和路线图内容保留作历史参考。Linux NES 版由 [YouZiPet_NES](https://github.com/silicon0725-dev/YouZiPet_NES) 独立维护。
+
 ![YouZiPet Beta 宣传图](docs/images/youzipet-banner.jpg)
 
-宣传图由项目维护者提供。可用平台和安装方式见下方说明，当前仓库提供 Windows 版，Linux 客户端由 NES 仓库维护，尚无 macOS 发行包。
+宣传图由项目维护者提供。本仓库是已停止维护的 Windows Godot 版本；Linux 客户端由 YouZiPet_NES 仓库维护，尚无 macOS 发行包。
 
 > ## 原创声明
 > 本桌宠的角色形象、美术素材、部件数据与玩法设计均来自 B 站 **hsbsjsjyshshs** 的原创作品「柚松屋」
@@ -15,16 +17,16 @@
 
 ## 选择桌面版本
 
-**Linux 最新源码**已统一衣橱与三个创作工具的下拉菜单，修复黑条、长列表过高、少选项空白与文字挤压，支持明暗主题。菜单更新尚未包含在下方的 0.1.1 R2 下载包中，源码安装和功能详情见 [Linux 使用说明](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/README.md)。
+**Linux NES 版**由 [YouZiPet_NES](https://github.com/silicon0725-dev/YouZiPet_NES) 独立维护。源码已统一衣橱与三个创作工具的下拉菜单，修复黑条、长列表过高、少选项空白与文字挤压，支持明暗主题。菜单更新尚未包含在下方的 0.1.1 R2 下载包中，源码安装和功能详情见 [Linux 使用说明](https://github.com/silicon0725-dev/YouZiPet_NES/blob/main/youzipet-linux/README.md)。
 
-**[下载 Linux x86-64 预编译版 0.1.1](https://github.com/silicon0725-dev/NES-/releases/tag/youzipet-linux-v0.1.1-r2)** · [安装与升级](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/README.md)
+**[下载 Linux x86-64 预编译版 0.1.1](https://github.com/silicon0725-dev/NES-/releases/tag/youzipet-linux-v0.1.1-r2)** · [安装与升级](https://github.com/silicon0725-dev/YouZiPet_NES/blob/main/youzipet-linux/README.md)
 
 Linux 版新增衣橱创作工具：八步音序与 WAV 编辑、Meme PNG/GIF 导出、模板式自定义 PNG 部件。发行包不包含角色美术；解压后执行 `./install.sh /absolute/path/YouziPet`，参数指向已有的本仓库素材目录。无需编译 NES。
 
-- **Windows**：本仓库的 Godot 4.7 C# 版，见下方[运行说明](#运行)。
-- **Linux（X11 / XWayland）**：使用 [NES 桌宠客户端源码](https://github.com/silicon0725-dev/NES-/tree/main/youzipet-linux)，不需要安装 Godot。Linux 客户端的最新源码随 NES 主仓库维护；内置简体中文、日本語、English，含 22 种舞步与 GTK 换装器。两个版本的功能与依赖不同，详见[Linux 功能指南](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/FEATURES.md)和[Android 移植进度](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/PORTING-STATUS.md)。
+- **Windows**：本仓库的 Godot 4.7 C# 历史版本，已停止维护；下方运行与构建说明仅供参考。
+- **Linux（X11 / XWayland）**：使用独立维护的 [YouZiPet_NES 客户端源码](https://github.com/silicon0725-dev/YouZiPet_NES/tree/main/youzipet-linux)，不需要安装 Godot。内置简体中文、日本語、English，含 22 种舞步与 GTK 换装器。详见[Linux 功能指南](https://github.com/silicon0725-dev/YouZiPet_NES/blob/main/youzipet-linux/FEATURES.md)和[Android 移植进度](https://github.com/silicon0725-dev/YouZiPet_NES/blob/main/youzipet-linux/PORTING-STATUS.md)。
 
-选择从源码构建的 Linux 用户请先按 [NES 使用说明](https://github.com/silicon0725-dev/NES-/blob/main/youzipet-linux/README.md) 准备运行库，然后在 **NES 仓库根目录**执行：
+选择从源码构建的 Linux 用户请先按 [YouZiPet_NES 使用说明](https://github.com/silicon0725-dev/YouZiPet_NES/blob/main/youzipet-linux/README.md) 准备运行库，然后在 **YouZiPet_NES 仓库根目录**执行：
 
 ```bash
 cargo build --release --locked --manifest-path youzipet-linux/Cargo.toml
@@ -33,7 +35,7 @@ NES_RENDER_WGPU_LIB=/absolute/path/libwgpu_native.so python3 youzipet-linux/laun
 
 将最后一个参数替换为本仓库的本地根目录（包含 `data/character_catalog.json` 和 `assets/parts/`）。启动器直接读取本地素材，无需把素材复制到 NES 仓库。
 
-## 功能（Windows 版）
+## 功能（Windows Godot 版，历史记录）
 
 - **透明置顶桌宠窗口**：角色空白处点击穿透到桌面（按剪影多边形动态计算）
 - **捏脸换装**：29 个分类（前发/后发/马尾/眼睛/瞳孔/嘴巴/上衣/裙子/兽耳/尾巴/翅膀…）
@@ -112,7 +114,9 @@ assets/parts/*.png          477 张部件贴图（原作 PSD 分层导出）
 - 角色美术、部件与文案：青图工作室「柚松屋」（作者授权移植）
 - 原作第三方素材：ZCOOL KuaiLe 字体（OFL 1.1）、Kenney 音效（CC0）、Google MediaPipe
 
-## 路线图
+## 路线图（历史记录；Godot 版本已停止维护）
+
+以下内容是停止维护前的历史状态，未完成项不再代表当前开发计划。
 
 - [x] ~~v1.1：托盘图标~~（godot-native-tray，已完成）
 - [x] ~~v1.2：骨骼动画 + 21 种舞步 + layerRules~~（已完成）
@@ -121,4 +125,4 @@ assets/parts/*.png          477 张部件贴图（原作 PSD 分层导出）
   提起来甩动手脚躯干随惯性摆动）+ 面捕半闭眼三档
 - [x] ~~glint 眼部高光 + 分侧眼睑~~（原作 eyeLayer/highlightJelly 1:1：AtlasTexture 左右半幅、
   眼睑压扁 scaleY=0.03+0.97·openness、眼球随头位平移、高光果冻弹簧 k=180/d=16 + 睁眼回弹）
-- [ ] v2.2：meme 表情贴图、多宠同屏
+- [ ] ~~v2.2：meme 表情贴图、多宠同屏~~（停止维护前未实现）
